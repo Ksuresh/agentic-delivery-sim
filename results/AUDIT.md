@@ -30,17 +30,18 @@
 | E1D.csv | 240 | `d5eb7e0443f51aad` |
 | E2.csv | 6160 | `e8a756e9f879c7df` |
 | E2_best.csv | 110 | `a36b3d8d14cabb6a` |
-| E3.csv | 3240 | `d22a3660a5d0b9a0` |
+| E3.csv | 3240 | `e12949911967be71` |
 | E4.csv | 2040 | `f9d2178f9dee7654` |
 | E5.csv | 1800 | `654a7b6e9f80ba9b` |
 | E6.csv | 720 | `35a88a907ffb3b62` |
-| E7.csv | 2520 | `9380cf6a70a952c9` |
+| E7.csv | 2520 | `712aa0121c9caa38` |
 | E8.csv | 7200 | `f70b9fc34dff4487` |
 | E8_configs.csv | 240 | `6e74cba851005b61` |
 | E8_summary.csv | 240 | `8a478e5386aa8779` |
 | POM.csv | 60000 | `77c98e73b6ed6791` |
 | POMA.csv | 48000 | `96efa0fc4dce6cb2` |
 | POMA_draws.csv | 12000 | `0e1ecc269415cf28` |
+| POMA_sensitivity.csv | 36 | `db1fe50e17198718` |
 | POMA_summary.csv | 12000 | `cbb70d072c12667e` |
 | POM_accepted.csv | 358 | `70cb4fa717deb148` |
 | POM_draws.csv | 15000 | `e85be5c29c4013b5` |
@@ -52,13 +53,17 @@
 | migration_detect_k3.csv | 30 | `ab326510de4d1e45` |
 | migration_detect_k4.csv | 30 | `bb67e53a82726694` |
 | migration_trace.csv | 1530 | `2b2d446cbec727ce` |
+| table_E3_censoring_check.csv | 12 | `ebdbf6f9f4b48691` |
 | table_E3_means.csv | 108 | `334a235a6f408894` |
 | table_E3_paired.csv | 24 | `ce8a3365574e832d` |
 | table_E4_means.csv | 68 | `9b37080aba94a0b5` |
 | table_E6_means.csv | 24 | `1873121d5d2203d9` |
+| table_E7_censoring_check.csv | 12 | `88bc35f9947ee306` |
 | table_E7_means.csv | 84 | `ba6671f3feb6b3b4` |
 | table_E7_paired.csv | 24 | `e828fe5044d8f501` |
 | table_E8_prcc.csv | 143 | `a6cc9a4329cd82c6` |
+| table_E8_prcc_indicator.csv | 165 | `ff51aa1aa4e9f780` |
+| table_equivalence.csv | 96 | `821e08df7ef15615` |
 
 Simulation runs in experiment CSVs: **132760** (plus 120 ramp-trace and 150 detector-scenario runs).
 Seed bases: {"E1": 1000, "E2": 2000, "E3": 3000, "E4": 4000, "E5": 5000, "E6": 6000, "E7": 7000, "E8": 8000, "E9": 9000, "POM": 10000, "DET": 11000}

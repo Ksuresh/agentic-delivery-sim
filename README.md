@@ -1,10 +1,20 @@
-# chad-sim (v1.3): review coupling, bottleneck migration and team design in agent-assisted software delivery
+# chad-sim (v1.4): review coupling, bottleneck migration and team design in agent-assisted software delivery
 
 Discrete-event simulator, tests, experiments, validation and audit for the paper
 *"Faster Code, Same Delivery? Review Coupling, Bottleneck Migration and Team Design in Agent-Assisted Software Delivery"*.
 
-Repository: https://github.com/Ksuresh/agentic-delivery-sim (tag `v1.3` matches manuscript v1.3).
+Repository: https://github.com/Ksuresh/agentic-delivery-sim (tag `v1.4` matches manuscript v1.4).
 Code and results only; the manuscript is distributed separately.
+
+## Changes in v1.4
+- `summary()` adds `lead_rmst16` (fixed-horizon restricted mean lead time: items committed at least 16 weeks
+  before the run end, each lead time truncated at 16 weeks) and `frac_over16`. All earlier metrics are
+  unchanged bit-for-bit; E3 and E7 were re-run to add the new columns.
+- `analysis.py` adds: censoring robustness (`table_E3_censoring_check.csv`, `table_E7_censoring_check.csv`,
+  `K["CENS"]`); PRCC with indicator coding for coupling form and review rights
+  (`table_E8_prcc_indicator.csv`, `K["PRCC_IND"]`); exact one-sided 95% bounds on detector false-alarm
+  rates (`K["FA_UB"]`).
+- The CHAD weekly step (`Sim.adapt`) is documented as Algorithm 1 in the manuscript.
 
 ## Layout
 - `chad/sim.py` — event-driven simulator: P → I → Q → R with rework, prerequisites, governance invariants,

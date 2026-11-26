@@ -373,6 +373,82 @@ E.to_csv(f"{R}/table_equivalence.csv", index=False)
 K["TOST"] = {f"{e}|{m}|{mg}": [int(g.equivalent.sum()), len(g)] for (e, m, mg), g in
              E[~E.cell.str.contains("restricted")].groupby(["exp", "metric", "margin"])}
 
+# ---------------------------------------------------------------- v1.4: censoring robustness (E3, E7)
+# lead_rmean: cohort committed in [warm-up, end); unfinished items censored at the run end, so the
+# restriction (end - commit time) differs by item. lead_rmst16: cohort committed in [warm-up, end - 16 wk),
+# every lead time truncated at 16 weeks; identical restriction and complete follow-up for every item.
+CR = {}
+for name, df, keys in [("E3", e3, ["wip", "gamma", "scenario"]), ("E7", pd.read_csv(f"{R}/E7.csv"), ["review_cap", "wip", "gamma"])]:
+    cell = df.groupby(keys + ["policy"]).agg(fd=("frac_done", "mean"), o16=("frac_over16", "mean")).reset_index()
+    pr2 = paired(df, "adaptive", "flow", "lead_rmst16", keys)
+    pr1 = paired(df, "adaptive", "flow", "lead_rmean", keys)
+    m = pr1.merge(pr2, on=keys, suffixes=("_c", "_f"))
+    sig = lambda d, sfx: np.where(d["p_holm" + sfx] >= 0.05, 0, np.sign(d["diff" + sfx]))
+    CR[name] = {"frac_done_min": float(cell.fd.min()), "frac_done_median": float(cell.fd.median()),
+                "frac_done_min_conwip": float(cell[cell.wip == "CONWIP-30"].fd.min()),
+                "over16_max": float(cell.o16.max()),
+                "sign_agree": int((np.sign(m.diff_c) == np.sign(m.diff_f)).sum()), "cells": len(m),
+                "sig_class_agree": int((sig(m, "_c") == sig(m, "_f")).sum()),
+                "fixed_better": int(((pr2.p_holm < 0.05) & (pr2["diff"] < 0)).sum()),
+                "fixed_worse": int(((pr2.p_holm < 0.05) & (pr2["diff"] > 0)).sum()),
+                "fixed_ns": int((pr2.p_holm >= 0.05).sum()),
+                "rel_range_fixed": [float(pr2.rel_pct.min()), float(pr2.rel_pct.max())],
+                "rel_range_cens": [float(pr1.rel_pct.min()), float(pr1.rel_pct.max())]}
+    m.to_csv(f"{R}/table_{name}_censoring_check.csv", index=False)
+t16 = e3.groupby(["wip", "gamma", "scenario", "policy"]).lead_rmst16.mean()
+CR["wip_x_fixed16"] = {str(g): float(t16[("none", g, "step", "fixed")] / t16[("CONWIP-30", g, "step", "fixed")]) for g in [0.25, 0.5]}
+K["CENS"] = CR
+
+# ---------------------------------------------------------------- v1.4: PRCC with indicator coding
+# Ordinal codes for coupling form and review rights impose an arbitrary spacing. Re-estimate with
+# one-hot indicators (reference: linear coupling; full review rights) and report stratified medians.
+D2 = D.copy()
+for lv in ["saturating", "convex"]:
+    D2[f"form_{lv}"] = (D2.form == lv).astype(float)
+for lv in ["partial", "restricted"]:
+    D2[f"cap_{lv}"] = (D2.review_cap == lv).astype(float)
+FACT_D = [f for f in FACT if f not in ("form_ord", "cap_ord")] + ["form_saturating", "form_convex", "cap_partial", "cap_restricted"]
+
+
+def prcc2(df, y, fact):
+    Z = df[fact + [y]].copy()
+    for c_ in fact + [y]:
+        if not c_.startswith(("form_", "cap_")):
+            Z[c_] = Z[c_].rank()
+    out = {}
+    for f_ in fact:
+        oth = [g for g in fact if g != f_]
+        A = np.c_[np.ones(len(Z)), Z[oth].values]
+        rx = Z[f_] - A @ np.linalg.lstsq(A, Z[f_], rcond=None)[0]
+        ry = Z[y] - A @ np.linalg.lstsq(A, Z[y], rcond=None)[0]
+        r, pv = stats.pearsonr(rx, ry)
+        out[f_] = {"r": float(r), "p": float(pv)}
+    return out
+
+
+P2 = {y: prcc2(D2, y, FACT_D) for y in OUTS}
+pd.DataFrame([{"outcome": y, "factor": f_, **v} for y in OUTS for f_, v in P2[y].items()]).to_csv(
+    f"{R}/table_E8_prcc_indicator.csv", index=False)
+a2 = 0.05 / len(FACT_D)
+cont = [f_ for f_ in FACT if f_ not in ("form_ord", "cap_ord")]
+same = sum(1 for y in OUTS for f_ in cont if (P[y][f_]["p"] < alpha) == (P2[y][f_]["p"] < a2)
+           and (P[y][f_]["p"] >= alpha or np.sign(P[y][f_]["r"]) == np.sign(P2[y][f_]["r"])))
+K["PRCC_IND"] = {"cont_agree": same, "cont_total": len(OUTS) * len(cont),
+                 "max_abs_r_change": float(max(abs(P[y][f_]["r"] - P2[y][f_]["r"]) for y in OUTS for f_ in cont)),
+                 "cap_restricted_dT_chad": round(P2["dT_chad"]["cap_restricted"]["r"], 2),
+                 "cap_partial_dT_chad": round(P2["dT_chad"]["cap_partial"]["r"], 2),
+                 "sig_indicator": {y: {f_: round(v["r"], 2) for f_, v in P2[y].items()
+                                       if f_.startswith(("form_", "cap_")) and v["p"] < a2} for y in OUTS},
+                 "median_by_form": D.groupby("form")[["dT_chad", "gain_flow"]].median().round(2).to_dict()}
+
+# ---------------------------------------------------------------- v1.4: false-alarm upper bounds
+# Zero false alarms in n runs bounds the per-run false-alarm probability only; exact one-sided 95%.
+FA = {}
+for (sc, var), g in ds.groupby(["scenario", "variant"]):
+    k_ = int((g.false_alarms > 0).sum()); n_ = len(g)
+    FA[f"{sc}|{var}"] = {"k": k_, "n": n_, "ub95_pct": float(100 * stats.beta.ppf(0.95, k_ + 1, n_ - k_))}
+K["FA_UB"] = FA
+
 with open(f"{R}/key_numbers.json", "w") as fh:
     json.dump(K, fh, indent=1, default=lambda o: float(o) if isinstance(o, (np.floating, np.integer)) else str(o))
 print(json.dumps(K, indent=1, default=str)[:20000])

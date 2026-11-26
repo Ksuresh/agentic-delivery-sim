@@ -643,6 +643,13 @@ class Sim:
         eng_i = sum(r[3] for r in win if r[1] == "I" and r[5] in ("eng", "pm"))
         agent = p.agent_cost * sum(max(0.0, r[6] - 1.0) for r in win if r[1] == "I")
         merge = [it.t_q_pass - it.t_q_first for it in rel if it.t_q_pass is not None]
+        # Fixed-horizon restricted mean (robustness check for censoring): only items committed early
+        # enough to be followed for L weeks; each lead time is truncated at L, so every item has the
+        # same restriction and complete follow-up to it.
+        L = RMST_WEEKS * H_WEEK
+        coh_f = [it for it in self.items if it.t_p is not None and t0 <= it.t_p < t1 - L]
+        lt_f = np.array([min((it.t_ready if it.t_ready is not None else np.inf) - it.t_p, L)
+                         for it in coh_f]) / H_WEEK
         arrivals = [it for it in self.items if t0 <= it.arr < t1]
         lt_arr = np.array([(it.t_ready if it.t_ready is not None else horizon) - it.arr for it in arrivals]) / H_WEEK
         wip_time = sum(max(0.0, min(it.t_ready if it.t_ready is not None else horizon, t1) - max(it.t_p, t0))
@@ -653,6 +660,8 @@ class Sim:
         return {
             "throughput": thr,
             "lead_rmean": float(np.mean(lt)) if len(lt) else np.nan,
+            "lead_rmst16": float(np.mean(lt_f)) if len(lt_f) else np.nan,
+            "frac_over16": float(np.mean(lt_f >= RMST_WEEKS - 1e-9)) if len(lt_f) else np.nan,
             "lead_done_mean": float(np.nanmean(ltd)),
             "lead_p85": float(np.nanpercentile(ltd, 85)),
             "frac_done": len(done) / max(1, len(cohort)),
@@ -677,6 +686,9 @@ class Sim:
 # --------------------------------------------------------------------------------------------
 # Fluid model (Sec. 4) and helpers
 # --------------------------------------------------------------------------------------------
+RMST_WEEKS = 16.0   # restriction horizon for lead_rmst16
+
+
 def work_per_item(p: Params, a: float):
     """Expected human hours per accepted change in I and Q (before overhead), eq. (3)."""
     fp = p.fail_p(a)
