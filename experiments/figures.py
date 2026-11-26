@@ -8,7 +8,7 @@ import pandas as pd
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.patches import Rectangle, FancyArrowPatch, FancyBboxPatch
 
 R = os.path.join(os.path.dirname(__file__), "..", "results")
 F = os.path.join(os.path.dirname(__file__), "..", "figures")
@@ -33,27 +33,63 @@ def ci(x):
 
 
 def fig1():
-    fig, ax = plt.subplots(figsize=(7.0, 2.6))
-    ax.set_axis_off(); ax.set_xlim(0, 10); ax.set_ylim(0, 3.3)
-    boxes = [("Discovery &\nacceptance", "product managers", 0.4), ("Implementation\n(agent-assisted)",
-             "engineers + agents", 2.9), ("Independent\nreview", "QA + eligible engineers", 5.4),
-             ("Release\nauthorisation", "release engineer", 7.9)]
-    for title, who, x in boxes:
-        ax.add_patch(FancyBboxPatch((x, 1.2), 1.7, 1.1, boxstyle="round,pad=0.03,rounding_size=0.12",
-                                    fc="#eef5fd", ec=C[0], lw=1.4))
-        ax.text(x + 0.85, 1.95, title, ha="center", va="center", fontsize=8.5, color=INK, weight="bold")
-        ax.text(x + 0.85, 1.42, who, ha="center", va="center", fontsize=7.2, color=INK2)
-    for x0, x1 in [(2.1, 2.9), (4.6, 5.4), (7.1, 7.9)]:
-        ax.add_patch(FancyArrowPatch((x0, 1.75), (x1, 1.75), arrowstyle="-|>", mutation_scale=12, color=INK2, lw=1.3))
-    ax.add_patch(FancyArrowPatch((6.25, 1.2), (3.75, 1.2), connectionstyle="arc3,rad=-0.45", arrowstyle="-|>",
-                                 mutation_scale=12, color=C[1], lw=1.4))
-    ax.text(5.0, 0.28, "rework with probability ρ(a)", ha="center", color=C[1], fontsize=8)
-    ax.text(3.75, 2.48, "human time  s_I / a", ha="center", fontsize=8, color=INK)
-    ax.text(6.25, 2.48, "s_Q (1 − η) g_γ(a)", ha="center", fontsize=8, color=INK)
-    ax.add_patch(FancyArrowPatch((3.75, 2.78), (6.25, 2.78), arrowstyle="<|-|>", mutation_scale=10, color=C[2], lw=1.2))
-    ax.text(5.0, 3.0, "engineer hours movable between I and Q (if eligible to review)", ha="center", fontsize=8,
-            color=C[2])
-    fig.savefig(f"{F}/fig1_network.png"); plt.close(fig)
+    """Delivery network: four stages with queues, rework loop and pooled engineer capacity."""
+    XM, YM = 12.0, 4.7
+    fig, ax = plt.subplots(figsize=(7.4, 7.4 * YM / XM))
+    fig.subplots_adjust(0, 0, 1, 1)
+    ax.set_axis_off(); ax.set_xlim(0, XM); ax.set_ylim(0, YM); ax.set_aspect("equal")
+    BLUE, ORANGE, GREEN, LIGHT = C[0], C[1], C[2], "#f3f8fe"
+    W, H, Y, HB = 2.0, 1.55, 1.25, 0.42              # box width, height, bottom, header band
+    xs = [0.95, 3.70, 6.45, 9.20]
+    stages = [("P", "Discovery", "product managers", r"$s_P$"),
+              ("I", "Implementation", "engineers + agents", r"$s_I\,/\,a$"),
+              ("Q", "Review", "QA + eligible engineers", r"$s_Q\,(1-\eta)\,g_\gamma(a)$"),
+              ("R", "Release", "release engineer", r"$s_R$")]
+    for (key, name, who, eff), x in zip(stages, xs):
+        ax.add_patch(FancyBboxPatch((x, Y), W, H, boxstyle="round,pad=0,rounding_size=0.1",
+                                    fc=LIGHT, ec=BLUE, lw=1.2, zorder=2))
+        ax.add_patch(FancyBboxPatch((x, Y + H - HB), W, HB, boxstyle="round,pad=0,rounding_size=0.1",
+                                    fc=BLUE, ec=BLUE, lw=1.2, zorder=3))
+        ax.add_patch(Rectangle((x, Y + H - HB), W, HB / 2, fc=BLUE, ec="none", zorder=3))
+        ax.text(x + W / 2, Y + H - HB / 2, f"{key}  ·  {name}", ha="center", va="center", fontsize=7.2,
+                color="white", weight="bold", zorder=4)
+        ax.text(x + W / 2, Y + 0.66, eff, ha="center", va="center", fontsize=8.6, color=INK, zorder=4)
+        ax.text(x + W / 2, Y + 0.24, who, ha="center", va="center", fontsize=6.4, color=INK2, zorder=4)
+    yc = Y + 0.66
+
+    def arrow(x0, x1, y, color=INK2, lw=1.1):
+        ax.annotate("", xy=(x1, y), xytext=(x0, y),
+                    arrowprops=dict(arrowstyle="-|>", color=color, lw=lw, shrinkA=0, shrinkB=0, mutation_scale=9))
+
+    def queue(xc, y):
+        for k in range(3):
+            ax.add_patch(Rectangle((xc - 0.25 + 0.17 * k, y), 0.15, 0.24, fc="white", ec=INK2, lw=0.7, zorder=3))
+
+    arrow(0.05, xs[0] - 0.03, yc); ax.text(0.05, yc + 0.14, "demand", fontsize=6.6, color=INK2)
+    for a_, b_ in zip(xs[:-1], xs[1:]):
+        arrow(a_ + W + 0.03, b_ - 0.03, yc)
+        queue((a_ + W + b_) / 2, yc + 0.1)
+    arrow(xs[3] + W + 0.03, XM - 0.05, yc)
+    ax.text(XM - 0.05, yc + 0.14, "released", fontsize=6.6, color=INK2, ha="right")
+    ax.text((xs[0] + W + xs[1]) / 2, yc + 0.48, "queue", fontsize=5.8, color=INK2, ha="center")
+
+    # rework loop below the boxes: Q -> I
+    xq, xi = xs[2] + W / 2, xs[1] + W / 2
+    ax.add_patch(FancyArrowPatch((xq, Y - 0.03), (xi, Y - 0.03), connectionstyle="arc3,rad=-0.38",
+                                 arrowstyle="-|>", mutation_scale=10, color=ORANGE, lw=1.3, zorder=1))
+    ax.text((xq + xi) / 2, 0.22, r"failed review $\rightarrow$ rework, probability $\rho(a)$",
+            ha="center", va="center", fontsize=7, color=ORANGE)
+
+    # pooled engineer capacity above I and Q
+    yb = Y + H + 0.12; yt = yb + 0.28
+    ax.plot([xs[1] + 0.15, xs[1] + 0.15, xs[2] + W - 0.15, xs[2] + W - 0.15], [yb, yt, yt, yb],
+            color=GREEN, lw=1.0, ls=(0, (3, 2)))
+    mid = (xs[1] + xs[2] + W) / 2
+    ax.annotate("", xy=(mid + 0.75, yt + 0.25), xytext=(mid - 0.75, yt + 0.25),
+                arrowprops=dict(arrowstyle="<|-|>", color=GREEN, lw=1.1, mutation_scale=8))
+    ax.text(mid, yt + 0.55, "engineer hours re-allocable between I and Q (engineers eligible to review)",
+            ha="center", va="center", fontsize=6.8, color=GREEN)
+    fig.savefig(f"{F}/fig1_network.png", bbox_inches="tight", pad_inches=0.03); plt.close(fig)
 
 
 def fig2():

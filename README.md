@@ -3,7 +3,7 @@
 Discrete-event simulator, tests, experiments, validation and audit for the paper
 *"Faster Code, Same Delivery? Review Coupling, Bottleneck Migration and Team Design in Agent-Assisted Software Delivery"*.
 
-Repository: https://github.com/Ksuresh/agentic-delivery-sim (tag `v1.4` matches manuscript v1.4).
+Repository: https://github.com/Ksuresh/agentic-delivery-sim (tag `v1.5` matches the submitted manuscript).
 Code and results only; the manuscript is distributed separately.
 
 ## Changes in v1.4
