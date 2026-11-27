@@ -1,4 +1,4 @@
-"""Independent reproducibility audit. Writes results/AUDIT.md.
+"""Internal reproducibility audit (separately implemented; not third-party replication). Writes results/AUDIT.md.
 
     python -m experiments.audit
 

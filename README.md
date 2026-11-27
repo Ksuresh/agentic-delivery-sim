@@ -28,7 +28,7 @@ Code and results only; the manuscript is distributed separately.
 - `experiments/run_all.py` — E1–E8, pattern-oriented validation (POM) and migration detector (fixed seeds).
 - `experiments/analysis.py` — every number quoted in the paper → `results/key_numbers.json` and summary tables.
 - `experiments/figures.py` — all figures.
-- `experiments/audit.py` — independent reproducibility audit → `results/AUDIT.md`.
+- `experiments/audit.py` — internal reproducibility audit (separately implemented, written by the author; not third-party replication) → `results/AUDIT.md`.
 - `results/` — raw CSVs (132,760 runs + 270 detector runs), summary tables, key numbers, audit report.
 - `figures/` — PNG figures.
 
