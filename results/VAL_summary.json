@@ -1,0 +1,36 @@
+{
+ "n_points": 2400,
+ "n_runs": 7200,
+ "ratio_mean": 0.9946797750557295,
+ "ratio_median": 0.996911896761385,
+ "ratio_p5": 0.9547305257171314,
+ "ratio_p95": 1.030832076212127,
+ "ratio_min": 0.8454027374534481,
+ "ratio_max": 1.1043165384097666,
+ "within5": 0.9425,
+ "within10": 0.9941666666666666,
+ "mape": 0.017216643825908647,
+ "mape_ci_designs": [
+  0.015576031494380832,
+  0.018851195433984627
+ ],
+ "mape_by_binding": {
+  "QA-exclusive review": 0.03299805876044604,
+  "discovery": 0.015936293199978267,
+  "pooled review": 0.018878485484951434,
+  "release": 0.01407179415622618
+ },
+ "sat_same": 0.8541666666666666,
+ "sat_within1": 1.0,
+ "rep_cv_median": 0.022027480292876843,
+ "rep_cv_p90": 0.05781926385827914,
+ "binding_counts": {
+  "discovery": 123,
+  "pooled review": 66,
+  "release": 40,
+  "QA-exclusive review": 11
+ },
+ "n_saturable": 163,
+ "a_lo_median": 1.1907524474261124,
+ "a_lo_le2_share": 0.803680981595092
+}

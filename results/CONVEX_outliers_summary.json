@@ -1,0 +1,46 @@
+{
+ "52": {
+  "ratio_mean": 1.119335155818398,
+  "ratio_max": 1.2466080380214752,
+  "share_above_1": 1.0,
+  "share_above_105": 1.0,
+  "hr_share_mean": 0.28575676028821584,
+  "hr_share_min": 0.25768629051457337,
+  "hr_share_max": 0.32693543205910697,
+  "h": 0.30000000000000004,
+  "hr_growth_per_wk_mean": 0.04746376811594203,
+  "hr_open_end_mean": 18.283333333333335,
+  "ratio_vs_mix_bound_mean": 1.0599124590494822,
+  "ratio_vs_mix_bound_max": 1.1903760537080246
+ },
+ "156": {
+  "ratio_mean": 1.0391882137316986,
+  "ratio_max": 1.1204287930093244,
+  "share_above_1": 0.8333333333333334,
+  "share_above_105": 0.5,
+  "hr_share_mean": 0.29764059812493926,
+  "hr_share_min": 0.2748265141642704,
+  "hr_share_max": 0.31889669926650366,
+  "h": 0.30000000000000004,
+  "hr_growth_per_wk_mean": 0.00435897435897436,
+  "hr_open_end_mean": 17.9,
+  "ratio_vs_mix_bound_mean": 1.0275720521597294,
+  "ratio_vs_mix_bound_max": 1.0673021374152678
+ },
+ "312": {
+  "ratio_mean": 1.0171334426935261,
+  "ratio_max": 1.0618933302801032,
+  "share_above_1": 0.7666666666666667,
+  "share_above_105": 0.13333333333333333,
+  "hr_share_mean": 0.29978935108929256,
+  "hr_share_min": 0.2894785948059263,
+  "hr_share_max": 0.30843069471660445,
+  "h": 0.30000000000000004,
+  "hr_growth_per_wk_mean": 0.003846153846153846,
+  "hr_open_end_mean": 18.433333333333334,
+  "ratio_vs_mix_bound_mean": 1.015695907158883,
+  "ratio_vs_mix_bound_max": 1.073899661903873
+ },
+ "n_points": 30,
+ "coup_max_ratio_2reps": 1.2466080380214752
+}

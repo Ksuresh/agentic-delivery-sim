@@ -1,0 +1,146 @@
+{
+ "limit_teams": [
+  {
+   "team": "1 PM, 8 eng",
+   "saturable": true,
+   "a_lo": 1.0,
+   "a_hi": 21.984984984984987,
+   "binding": "discovery",
+   "ceiling": 7.12,
+   "a_best": 1.0,
+   "a_star": 4.797519724974248,
+   "terms": {
+    "a_I": 0.8252426470588234,
+    "r1": 0.7395176914946554,
+    "r2": 31.123252054996026,
+    "a_QA": 21.984984984984987
+   }
+  },
+  {
+   "team": "2 PM, 12 eng",
+   "saturable": true,
+   "a_lo": 1.1355722959373056,
+   "a_hi": 9.492492492492493,
+   "binding": "discovery",
+   "ceiling": 14.25,
+   "a_best": 1.1355722959373056,
+   "a_star": 4.797519724974248,
+   "terms": {
+    "a_I": 1.1003235294117646,
+    "r1": 1.1355722959373056,
+    "r2": 20.268366526606172,
+    "a_QA": 9.492492492492493
+   }
+  },
+  {
+   "team": "2 PM, 8 eng (baseline)",
+   "saturable": true,
+   "a_lo": 1.825885220365615,
+   "a_hi": 9.492492492492493,
+   "binding": "discovery",
+   "ceiling": 14.25,
+   "a_best": 1.825885220365615,
+   "a_star": 4.797519724974248,
+   "terms": {
+    "a_I": 1.6504852941176469,
+    "r1": 1.825885220365615,
+    "r2": 12.605499652879725,
+    "a_QA": 9.492492492492493
+   }
+  },
+  {
+   "team": "3 PM, 8 eng",
+   "saturable": true,
+   "a_lo": 2.5698245587939477,
+   "a_hi": 7.410410410410412,
+   "binding": "release",
+   "ceiling": 17.1,
+   "a_best": 2.5698245587939477,
+   "a_star": 4.797519724974248,
+   "terms": {
+    "a_I": 1.9805823529411761,
+    "r1": 2.5698245587939477,
+    "r2": 8.956329502243838,
+    "a_QA": 7.410410410410412
+   }
+  },
+  {
+   "team": "2 PM, 4 eng",
+   "saturable": false,
+   "a_lo": null,
+   "a_hi": null,
+   "binding": "pooled review",
+   "ceiling": 11.83,
+   "a_best": 4.797519724974248,
+   "a_star": 4.797519724974248,
+   "terms": {
+    "a_I": 3.3009705882352938,
+    "r1": Infinity,
+    "r2": -Infinity,
+    "a_QA": 9.492492492492493
+   }
+  }
+ ],
+ "restructuring": [
+  {
+   "a": 1.0,
+   "T_I": 8.63,
+   "T_pool": 9.19,
+   "T_QA": 44.5,
+   "core": 8.63,
+   "delivery": 8.63,
+   "pooled_review_share": 0.148,
+   "eng_review_share_busy": 0.0,
+   "eng_utilisation": 1.0,
+   "pm_needed_for_core": 1.21
+  },
+  {
+   "a": 1.5,
+   "T_I": 12.95,
+   "T_pool": 12.52,
+   "T_QA": 39.56,
+   "core": 12.52,
+   "delivery": 12.52,
+   "pooled_review_share": 0.227,
+   "eng_review_share_busy": 0.033,
+   "eng_utilisation": 1.0,
+   "pm_needed_for_core": 1.76
+  },
+  {
+   "a": 2.0,
+   "T_I": 17.27,
+   "T_pool": 15.05,
+   "T_QA": 35.6,
+   "core": 15.05,
+   "delivery": 14.25,
+   "pooled_review_share": 0.303,
+   "eng_review_share_busy": 0.116,
+   "eng_utilisation": 0.934,
+   "pm_needed_for_core": 2.11
+  },
+  {
+   "a": 3.0,
+   "T_I": 25.9,
+   "T_pool": 18.17,
+   "T_QA": 29.67,
+   "core": 18.17,
+   "delivery": 14.25,
+   "pooled_review_share": 0.439,
+   "eng_review_share_busy": 0.247,
+   "eng_utilisation": 0.73,
+   "pm_needed_for_core": 2.55
+  },
+  {
+   "a": 4.0,
+   "T_I": 34.54,
+   "T_pool": 19.48,
+   "T_QA": 25.43,
+   "core": 19.48,
+   "delivery": 14.25,
+   "pooled_review_share": 0.549,
+   "eng_review_share_busy": 0.379,
+   "eng_utilisation": 0.665,
+   "pm_needed_for_core": 2.73
+  }
+ ]
+}

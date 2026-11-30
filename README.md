@@ -1,10 +1,36 @@
-# chad-sim (v1.4): review coupling, bottleneck migration and team design in agent-assisted software delivery
+# chad-sim (v2.0): delivery speed limit, review coupling and team design in agent-assisted software delivery
 
 Discrete-event simulator, tests, experiments, validation and audit for the paper
 *"Faster Code, Same Delivery? Review Coupling, Bottleneck Migration and Team Design in Agent-Assisted Software Delivery"*.
 
 Repository: https://github.com/Ksuresh/agentic-delivery-sim (tag `v1.5` matches the submitted manuscript).
 Code and results only; the manuscript is distributed separately.
+
+## v2.0: delivery speed limit (JSEP manuscript)
+
+v2.0 adds the closed-form delivery speed limit and the experiments of the manuscript
+"How Much Agent Speed Can a Software Team Use? A Delivery Speed Limit and Restructuring Rules
+for Agent-Assisted Development".
+
+- `chad/speedlimit.py`: delivery ceiling T(a), saturation interval S = [a_lo, a_hi], review-bound
+  optimum (including the gamma = 0 case), review-work shares, numerical ceiling for convex and
+  saturating coupling.
+- Experiments (run with `python -m experiments.<name>` from the repository root; seeds are fixed):
+
+| Script | Manuscript | Output in `results/` |
+|---|---|---|
+| `calibrated` | parameter ranges, delta check | `CAL_*` |
+| `patterns_jsep` | pattern check (Table 4) | `PAT_summary.json` |
+| `validate_limit` | simulation agreement, 240 designs | `VAL_*` |
+| `horizon_check` | longer-horizon check | `HOR_*` |
+| `coupling_sensitivity` | coupling forms | `COUP_*` |
+| `convex_outliers` | convex-coupling outliers | `CONVEX_outliers_*` |
+| `gamma0_qa` | Corollary 1(ii) check | `GAMMA0_summary.json` |
+| `team_design`, `td_stats` | operating models, overload | `TD_runs.csv`, `TD_summary.csv`, `TD_stats.json` |
+| `td_arrival`, `td_eta_arrival`, `td_followup` | demand levels, AI-verified share, backlog and fixed follow-up | `TD_arrival.csv`, `TD_eta_arrival.csv`, `TD_followup.csv` |
+| `discovery_rate` | sustained discovery rate | `DISC_summary.json` |
+| `jsep_stats` | confidence intervals, TOST, inventory | `JSEP_stats.json` |
+| `jsep_extras`, `xp_figures` | design map, worked example, figures | `JSEP_extras.json`, `figures/` |
 
 ## Changes in v1.4
 - `summary()` adds `lead_rmst16` (fixed-horizon restricted mean lead time: items committed at least 16 weeks
